@@ -2,9 +2,11 @@
 
 use App\Livewire\Dashboard;
 use App\Livewire\Welcome;
+use App\Livewire\auth\Login;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\DashboardController;
 
-Route::get('/', Welcome::class)->name('home');
+Route::redirect('/', '/login')->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', Dashboard::class)->name('dashboard');
