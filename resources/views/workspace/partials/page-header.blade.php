@@ -7,5 +7,6 @@
         <h1 class="mt-2 text-3xl font-semibold tracking-tight text-zinc-950 dark:text-white">{{ $page['title'] }}</h1>
         <p class="mt-2 max-w-2xl text-sm text-zinc-500 dark:text-zinc-400">{{ $page['description'] }}</p>
     </div>
-    <flux:button type="button" disabled icon="plus" title="{{ __('Actions will be enabled when records are connected.') }}">{{ $page['action'] }}</flux:button>
+    <flux:button type="button" disabled icon="plus"
+        title="{{ __('Actions will be enabled when records are connected.') }}">{{ $page['action'] }}</flux:button>
 </header>
