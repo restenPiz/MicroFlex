@@ -191,7 +191,7 @@ class Page extends Component
             $page['rows'] = $rows;
         }
 
-        return view('workspace.page', ['page' => $page])
+        return view('workspace.'.$this->section, ['page' => $page])
             ->layout('layouts.app', ['title' => $page['title']]);
     }
 }

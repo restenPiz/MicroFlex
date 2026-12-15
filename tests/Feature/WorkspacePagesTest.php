@@ -17,18 +17,22 @@ class WorkspacePagesTest extends TestCase
         $user = User::factory()->create();
 
         foreach ([
-            'clients.index' => 'Clients',
-            'employees.index' => 'Employees',
-            'installments.index' => 'Installments & due dates',
-            'payments.index' => 'Payments',
-            'loans.index' => 'Loans',
-            'finance.index' => 'Financial management',
-            'reports.index' => 'Reports',
-        ] as $route => $heading) {
+            'clients.index' => ['Clients', 'clients', 'Client directory'],
+            'employees.index' => ['Employees', 'employees', 'Team directory'],
+            'installments.index' => ['Installments & due dates', 'installments', 'Upcoming & overdue'],
+            'payments.index' => ['Payments', 'payments', 'Recent payments'],
+            'loans.index' => ['Loans', 'loans', 'Loan portfolio'],
+            'finance.index' => ['Financial management', 'finance', 'Cash movement'],
+            'reports.index' => ['Reports', 'reports', 'Available reports'],
+        ] as $route => [$heading, $section, $viewHeading]) {
             $this->actingAs($user)
                 ->get(route($route))
                 ->assertOk()
                 ->assertSee($heading);
+
+            Livewire::actingAs($user)
+                ->test(Page::class, ['section' => $section])
+                ->assertSee($viewHeading);
         }
     }
 
