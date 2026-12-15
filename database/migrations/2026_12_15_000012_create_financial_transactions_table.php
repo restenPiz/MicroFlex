@@ -33,8 +33,8 @@ return new class extends Migration {
                 ->constrained('financial_transactions')->restrictOnDelete();
             $table->timestamps();
 
-            $table->index(['cash_account_id', 'status', 'transaction_date']);
-            $table->index(['loan_id', 'transaction_type']);
+            // $table->index(['cash_account_id', 'status', 'transaction_date']);
+            // $table->index(['loan_id', 'transaction_type']);
         });
     }
 
